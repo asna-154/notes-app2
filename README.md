@@ -10,3 +10,4 @@ A simple Flask web application that stores users and notes in a **MySQL** databa
 
 Test code: https://github.com/asna-154/notes-app2-tests
 
+
