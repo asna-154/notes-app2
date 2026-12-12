@@ -9,3 +9,4 @@ A simple Flask web application that stores users and notes in a **MySQL** databa
 - `Jenkinsfile` – CI/CD pipeline: deploy → run Selenium tests in Docker → email results to the committer
 
 Test code: https://github.com/asna-154/notes-app2-tests
+
