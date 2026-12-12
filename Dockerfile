@@ -14,4 +14,4 @@ COPY templates/ templates/
 EXPOSE 5000
 
 # Gunicorn is a production web server for Python apps
-CMD ["gunicorn", "--workers", "2", "--bind", "0.0.0.0:5000", "app:app"]
+CMD ["gunicorn", "--workers", "2", "--worker-class", "gthread", "--threads", "4", "--timeout", "60", "--bind", "0.0.0.0:5000", "app:app"]
