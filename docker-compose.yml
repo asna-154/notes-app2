@@ -1,0 +1,41 @@
+# Containerized deployment: web app + MySQL database
+name: notesapp
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: notes-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: notesdb
+      MYSQL_USER: notesuser
+      MYSQL_PASSWORD: notespass
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: .
+    image: notes-web:latest
+    container_name: notes-web
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: notesuser
+      DB_PASSWORD: notespass
+      DB_NAME: notesdb
+      SECRET_KEY: devops-a3-fa23-bds-051
+    ports:
+      - "80:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

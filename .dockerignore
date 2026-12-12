@@ -1,0 +1,6 @@
+.git
+Jenkinsfile
+docker-compose.yml
+README.md
+__pycache__
+*.pyc

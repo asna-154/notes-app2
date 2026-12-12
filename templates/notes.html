@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Notes{% endblock %}
+{% block content %}
+<h1 id="welcome">Welcome, {{ session['username'] }}</h1>
+<form method="post" id="note-form">
+    <label for="title">Note Title</label>
+    <input type="text" id="title" name="title">
+    <label for="content">Note Content</label>
+    <textarea id="content" name="content" rows="3"></textarea>
+    <button type="submit" id="add-note-btn">Add Note</button>
+</form>
+
+<h2>Your Notes</h2>
+<div id="notes-list">
+    {% for note in notes %}
+        <div class="note">
+            <div>
+                <h3 class="note-title">{{ note['title'] }}</h3>
+                <p class="note-content">{{ note['content'] }}</p>
+            </div>
+            <form method="post" action="{{ url_for('delete_note', note_id=note['id']) }}">
+                <button type="submit" class="delete">Delete</button>
+            </form>
+        </div>
+    {% else %}
+        <p id="no-notes">You have no notes yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

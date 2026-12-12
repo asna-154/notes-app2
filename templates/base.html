@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Notes App{% endblock %} | Notes App</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; color: #222; }
+        header { background: #1f3a5f; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: #fff; text-decoration: none; margin-left: 16px; }
+        main { max-width: 640px; margin: 32px auto; background: #fff; padding: 28px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+        h1 { margin-top: 0; font-size: 24px; }
+        label { display: block; margin: 12px 0 4px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 9px; border: 1px solid #bbb; border-radius: 4px; font-size: 15px; }
+        button { margin-top: 16px; padding: 10px 18px; background: #1f3a5f; color: #fff; border: 0; border-radius: 4px; cursor: pointer; font-size: 15px; }
+        button.delete { background: #b3261e; margin-top: 0; padding: 6px 12px; font-size: 13px; }
+        .flash { padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; }
+        .flash.error { background: #fde7e7; color: #8a1c1c; }
+        .flash.success { background: #e3f6e8; color: #1d6b32; }
+        .note { border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
+        .note h3 { margin: 0 0 6px; font-size: 17px; }
+        .note p { margin: 0; color: #555; }
+        footer { text-align: center; color: #777; font-size: 13px; margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+<header>
+    <strong id="app-name">Notes App</strong>
+    <nav>
+        {% if session.get('user_id') %}
+            <a id="nav-notes" href="{{ url_for('notes') }}">My Notes</a>
+            <a id="nav-logout" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a id="nav-login" href="{{ url_for('login') }}">Login</a>
+            <a id="nav-register" href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}" id="flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer id="footer">CSC418 DevOps Assignment 3 &middot; FA23-BDS-051</footer>
+</body>
+</html>
